@@ -1,12 +1,14 @@
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
-        result = []
-        path = []
-        def backtrack(start):        
-            result.append(path.copy())
-            for i in range(start, len(nums)):
-                path.append(nums[i])
-                backtrack(i + 1)
-                path.pop()
-        backtrack(0)
-        return result
+         res=[]
+         subset=[]
+         def df(i):
+            if i>=len(nums):
+                res.append(subset.copy())
+                return
+            subset.append(nums[i])
+            df(i+1)
+            subset.pop()
+            df(i+1)
+         df(0)
+         return res
